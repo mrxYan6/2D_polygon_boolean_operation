@@ -1,0 +1,43 @@
+cmake_minimum_required(VERSION 3.10)
+
+# Set the project name and version
+project(GeometryProject VERSION 1.0)
+
+# Specify the C++ standard
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED True)
+set(CMAKE_CXX_COMPILER /opt/homebrew/bin/g++-13)
+
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTOUIC ON)
+set(CMAKE_AUTORCC ON)
+
+find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Gui)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Gui)
+
+# Include directories
+include_directories(${CMAKE_SOURCE_DIR}/include)
+
+# CLI executable
+add_executable(GeometryProject
+    src/main.cpp
+    src/boolean_ops.cpp
+    src/geometry.cpp
+)
+
+# Link Qt GUI module for geometric boolean operations implemented with QPainterPath
+target_link_libraries(GeometryProject PRIVATE Qt${QT_VERSION_MAJOR}::Gui)
+
+# Qt GUI executable
+add_executable(GeometryProjectGUI
+    src/gui_main.cpp
+    src/boolean_ops.cpp
+    src/geometry.cpp
+
+)
+
+target_link_libraries(GeometryProjectGUI PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
+
+
+add_executable(BoolOpCLI src/cli_main.cpp src/boolean_ops.cpp src/geometry.cpp src/utils.cpp)
+
